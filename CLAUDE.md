@@ -28,3 +28,12 @@ Use actual FLORA screenshots under references/flora/ and the relevant findings i
 - Inspect only a few relevant FLORA screenshots initially; reuse documented findings. Never scan the full screenshot collection repeatedly. Use computed styles where available and open more images only when needed.
 - Exclude reference images, dependencies, build output, lockfiles, logs, archives and generated files from routine searches unless relevant. Prefer rg/ast-grep and RTK where available; bound output.
 - Keep replies extremely concise. Report changes, verified checks and blockers; no repeated history.
+
+## Execution efficiency
+- Prioritise implementation over prolonged exploration; reuse approved plans and existing findings rather than restarting research.
+- Minimise unnecessary model calls, tool calls and context consumption. Batch related operations where practical.
+- Prefer deterministic scripts and browser assertions over repeated AI-driven operations.
+- Do not repeatedly inspect unchanged files or screenshots. Avoid unnecessary subagents.
+- Complete and verify the requested task before responding; report blockers honestly if completion is not possible.
+- Prioritise correctness over response speed. Never skip necessary checks to save tokens.
+- Avoid unnecessary planning, commentary and speculative improvements. Stay within the approved scope.
