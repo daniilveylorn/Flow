@@ -40,3 +40,8 @@ Use actual FLORA screenshots under references/flora/ and the relevant findings i
 
 ## Obsidian
 - Access the vault through GitHub CLI (`daniilveylorn/hub-vault`, `main`). Stay strictly within `Projects/Flow/Agents/`. Read Instructions.md, Brief.md, Notes.md and your explicitly assigned note only. Follow its restrictions; do not resolve links outside the folder or edit the canonical checklist. Maintain verified progress in the authorised agent notes.
+
+## Visual iteration review
+- For every visual iteration, capture the affected view before and after with Playwright, using matching viewport, board, zoom and position. Attach a compact labelled pair to the chat when supported; otherwise provide local screenshot paths. Capture only affected views, avoid repeated image reads and keep screenshots out of Git. Image review is not token-free.
+- Provide a reusable development-only before/after visual comparison: Shift+Z on desktop and a small floating toggle on mobile. Compare the saved baseline with the current UI without reverting code or changing workspace data. Ignore keyboard shortcuts in text inputs. Keep comparison assets local, refresh the baseline before each iteration, and exclude the comparison controls from production.
+- Treat FLORA screenshots as the concrete visual benchmark, not merely a dark colour reference. Compare relevant actual reference screens before implementing visual changes; resolve hierarchy, typography, node layout and spacing rather than applying superficial restyling.
