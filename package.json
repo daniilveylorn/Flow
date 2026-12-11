@@ -1,0 +1,35 @@
+{
+  "name": "flow",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "seed": "node scripts/seed-nameco.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daniilveylorn/Flow.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/daniilveylorn/Flow/issues"
+  },
+  "homepage": "https://github.com/daniilveylorn/Flow#readme",
+  "dependencies": {
+    "@xyflow/react": "13.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  },
+  "private": true
+}
