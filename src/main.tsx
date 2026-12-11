@@ -1,8 +1,9 @@
 ﻿import { useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Background, BackgroundVariant, Handle, Position, ReactFlow, ReactFlowProvider, useReactFlow, useViewport, type Node, type NodeProps, type Edge } from '@xyflow/react'
+import { Background, BackgroundVariant, Handle, Position, MiniMap, ReactFlow, ReactFlowProvider, useReactFlow, useViewport, type Node, type NodeProps, type Edge } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import './styles.css'
+import { BeforeAfter } from './dev/BeforeAfter.tsx'
 import type { Board, FlowNode, Project, ProjectSummary, Side } from './schema/types.ts'
 
 type CanvasData = { item: FlowNode; projectId: string; resolved?: FlowNode; onBoard: (id: string) => void; [key: string]: unknown }
@@ -18,16 +19,15 @@ function ContentNode({ data }: NodeProps<CanvasNode>) {
   const image = item.type === 'screen' ? item.image : undefined
   return <>
     {(['t', 'r', 'b', 'l'] as Side[]).map(side => <span key={side}><Handle type="source" id={`s-${side}`} position={sidePosition[side]} /><Handle type="target" id={`t-${side}`} position={sidePosition[side]} /></span>)}
-    {item.type === 'group' ? <div className="group-node" style={{ width: item.w, height: item.h }}><span>{item.title}</span></div> : item.type === 'text' ? <div className={`text-node text-${item.size ?? 'm'}`}>{item.text}</div> : <div className={`node-card node-${item.type}`}>
+    {item.type === 'group' ? <div className="group-node" style={{ width: item.w, height: item.h }}><span>{item.title}</span></div> : item.type === 'text' ? <div className={`text-node text-${item.size ?? 'm'}`}>{item.text}</div> : <>{item.type === 'screen' && <div className="node-label"><span>{item.title}</span></div>}{item.type === 'card' && <div className="card-label"><span>{item.kind}</span>{item.status && <span className={`status status-${item.status}`}>{item.status}</span>}</div>}<div className={`node-card node-${item.type}`}>
       {image && <img className="screen-image" src={assetUrl(data.projectId, image.thumb?.asset ?? image.asset)} alt={image.alt ?? ''} />}
       <div className="node-body">
-        {item.type === 'card' && <div className="node-eyebrow"><span>{item.kind}</span>{item.status && <span className={`status status-${item.status}`}>{item.status}</span>}</div>}
-        {(item.type === 'screen' || item.type === 'card') && <><div className="node-title">{item.title}</div>{item.type === 'screen' && item.meta && <div className="node-meta">{item.meta}</div>}{item.details && <p>{item.details}</p>}{item.type === 'card' && item.progress && <div className="progress">{item.progress[0]} / {item.progress[1]} complete</div>}</>}
+        {(item.type === 'screen' || item.type === 'card') && <>{item.type === 'card' && <div className="node-title">{item.title}</div>}{item.type === 'screen' && item.meta && <div className="node-meta">{item.meta}</div>}{item.details && <p>{item.details}</p>}{item.type === 'card' && item.progress && <div className="progress">{item.progress[0]} / {item.progress[1]} complete</div>}</>}
         {item.type === 'note' && <p>{item.text}</p>}
         {original.type === 'ref' && <button className="node-link" onClick={() => data.onBoard(original.ref.board)}>↗ View original</button>}
         {links && links.length > 0 && <div className="node-links">{links.map((link, index) => link.href ? <a key={index} href={link.href} target="_blank" rel="noreferrer" className="nodrag">{link.label} ↗</a> : <button key={index} className="node-link nodrag" onClick={() => data.onBoard(link.board ?? link.ref?.board ?? '')}>{link.label} ↗</button>)}</div>}
       </div>
-    </div>}
+    </div></>}
   </>
 }
 const nodeTypes = { content: ContentNode }
@@ -58,11 +58,15 @@ function App() {
     data: { item, projectId: project?.id ?? '', resolved: item.type === 'ref' ? boards[item.ref.board]?.nodes.find(n => n.id === item.ref.node) : undefined, onBoard: setActive },
   })), [board, boards, project])
   const edges = useMemo<Edge[]>(() => (board?.edges ?? []).map(e => ({ id: e.id, source: e.from, target: e.to, sourceHandle: `s-${e.fromSide ?? 'r'}`, targetHandle: `t-${e.toSide ?? 'l'}`, label: e.label, type: 'smoothstep', className: `edge-${e.kind}` })), [board])
-  return <div className="app-shell"><header className="header"><div className="brand-mark" aria-label="Flow">✳</div><div className="project-heading"><span className="project-name">{project?.name ?? 'Flow'}</span><span className="project-caption">Workspace</span></div><div className="header-spacer" /><span className="review-badge"><span /> Design preview</span></header>
-    <div className="workspace"><div className="board-header"><div className="board-label">PROJECT BOARDS</div><nav className="tabs" aria-label="Canvas tabs">{project?.boards.filter(b => !b.parent).map(b => <button key={b.id} className={active === b.id ? 'tab active' : 'tab'} aria-current={active === b.id ? 'page' : undefined} onClick={() => setActive(b.id)}>{b.name}</button>)}</nav></div>
-      {error ? <div className="empty-state"><h2>Unable to open workspace</h2><p>{error}</p></div> : !board ? <div className="empty-state">Loading workspace…</div> : <div className="canvas"><ReactFlowProvider key={active}><ReactFlow<CanvasNode, Edge> nodes={nodes} edges={edges} nodeTypes={nodeTypes} defaultViewport={board.viewport ?? { x: 100, y: 170, zoom: .8 }} minZoom={.12} maxZoom={2} nodesDraggable={false} nodesConnectable={false} elementsSelectable panOnDrag zoomOnDoubleClick={false} proOptions={{ hideAttribution: true }}><Background variant={BackgroundVariant.Dots} gap={20} size={1} color="#333437" /><CanvasControls /></ReactFlow></ReactFlowProvider><div className="canvas-hint">Scroll to zoom <span>·</span> Drag to pan</div></div>}
+  const boardKeys = ['user-flow', 'design-pillars', 'development']
+  const boardIndex = Math.max(0, (project?.boards.filter(b => !b.parent) ?? []).findIndex(b => b.id === active))
+  return <div className="app-shell">{import.meta.env.DEV && <BeforeAfter board={boardKeys[boardIndex] ?? boardKeys[0]} />}<div className="title-block"><div className="brand-mark" aria-label="Flow">✳</div><span className="project-name">{project?.name ?? 'Flow'}</span></div><nav className="tabs" aria-label="Canvas tabs">{project?.boards.filter(b => !b.parent).map(b => <button key={b.id} className={active === b.id ? 'tab active' : 'tab'} aria-current={active === b.id ? 'page' : undefined} onClick={() => setActive(b.id)}>{b.name}</button>)}</nav><span className="review-badge"><span /> Design preview</span>
+    <div className="workspace">
+      {error ? <div className="empty-state"><h2>Unable to open workspace</h2><p>{error}</p></div> : !board ? <div className="empty-state">Loading workspace…</div> : <div className="canvas"><ReactFlowProvider key={active}><ReactFlow<CanvasNode, Edge> nodes={nodes} edges={edges} nodeTypes={nodeTypes} defaultViewport={board.viewport ?? { x: 100, y: 170, zoom: .8 }} minZoom={.12} maxZoom={2} nodesDraggable={false} nodesConnectable={false} elementsSelectable panOnDrag zoomOnDoubleClick={false} proOptions={{ hideAttribution: true }}><Background variant={BackgroundVariant.Dots} gap={24} size={1.2} color="#242528" /><CanvasControls /><MiniMap pannable zoomable ariaLabel="Minimap" nodeColor="#2f3032" maskColor="rgba(21,22,23,.7)" /></ReactFlow></ReactFlowProvider><div className="canvas-hint">Scroll to zoom <span>·</span> Drag to pan</div></div>}
     </div></div>
 }
 
-createRoot(document.getElementById('root')!).render(<App />)
+const compare = import.meta.env.DEV && new URLSearchParams(location.search).has('compare')
+if (compare) void import('./dev/Compare.tsx').then(m => createRoot(document.getElementById('root')!).render(<m.Compare app={<App />} />))
+else createRoot(document.getElementById('root')!).render(<App />)
 

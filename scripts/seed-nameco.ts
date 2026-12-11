@@ -189,9 +189,9 @@ function pillarsBoard(): Board {
 function devBoard(): Board {
   const design = obsidian('General V2 Design Improvement')
   const task = (id: string, i: number, group: string, title: string, details: string, status: 'open' | 'active' | 'done', progress?: [number, number], link = design) =>
-    ({ id, type: 'card', kind: 'task', title, details, status, progress, x: 20, y: 48 + i * 124, w: 300, group, links: [link] }) as FlowNode
+    ({ id, type: 'card', kind: 'task', title, details, status, progress, x: 20, y: 48 + i * 180, w: 300, group, links: [link] }) as FlowNode
   const group = (id: string, x: number, title: string, n: number): FlowNode =>
-    ({ id, type: 'group', title, x, y: 0, w: 340, h: 48 + n * 124 + 4 })
+    ({ id, type: 'group', title, x, y: 0, w: 340, h: 48 + n * 180 + 4 })
   const nodes: FlowNode[] = [
     { id: 'n_dev-title', type: 'text', x: 0, y: -64, text: 'Investor demo: V2 development stages', size: 'm' },
     group('n_g-foundations', 0, 'Foundations', 3),
@@ -211,7 +211,7 @@ function devBoard(): Board {
     task('n_walkthrough', 2, 'n_g-release', 'Guided walkthrough', 'Optional explanatory hotspots and a dismissible guided walkthrough.', 'open', undefined, obsidian('Investor Demo')),
     task('n_verify', 3, 'n_g-release', 'Verify core journeys', 'Core navigation, donation journeys and representative desktop interactions.', 'open', undefined, obsidian('Investor Demo')),
     task('n_demo-url', 4, 'n_g-release', 'Record demo URL', 'Start the local demo server, verify it loads and record its actual URL.', 'open', undefined, obsidian('Investor Demo')),
-    { id: 'n_blocker', type: 'note', x: 420, y: 820, w: 340, text: 'Phone sideways scrolling remains on Donations, Transparency and Onboarding.' },
+    { id: 'n_blocker', type: 'note', x: 420, y: 1156, w: 340, text: 'Phone sideways scrolling remains on Donations, Transparency and Onboarding.' },
   ]
   const edges = [
     edge('n_foundations', 'n_proof', 'depends', 'b', 't'),
@@ -253,3 +253,4 @@ main().catch((e) => {
   console.error(e)
   process.exit(1)
 })
+

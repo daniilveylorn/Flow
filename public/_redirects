@@ -1,0 +1,4 @@
+/api/projects /data/projects.json 200
+/api/projects/:id /data/:id/project.json 200
+/api/projects/:id/boards/:board /data/:id/boards/:board.json 200
+/api/projects/:id/assets/:asset /data/:id/assets/:asset 200
