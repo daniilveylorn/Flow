@@ -1,5 +1,5 @@
 @font-face { font-family: Geist; src: url('./assets/fonts/geist.woff2') format('woff2'); font-display: swap; }
-:root { font-family: Geist, Inter, sans-serif; color: #efefed; background: #151617; font-synthesis: none; --canvas: #151617; --node-fill: #151617; --chrome: #1a1b1c; --hairline: #262729; --surface: #212224; --raised: #292a2c; --border: #2f3032; --text: #efefed; --muted: #929394; --faint: #696b6d; --edge: #6b6e70; --dot: #26272a; --hover: #232426; --active: #2a2b2d; --accent: #9cae98; --r-s: 4px; --r-m: 6px; }
+:root { font-family: Geist, Inter, sans-serif; color: #efefed; background: #151617; font-synthesis: none; --canvas: #ff0000; --node-fill: #151617; --chrome: #1a1b1c; --hairline: #262729; --surface: #212224; --raised: #292a2c; --border: #2f3032; --text: #efefed; --muted: #929394; --faint: #696b6d; --edge: #6b6e70; --dot: #26272a; --hover: #232426; --active: #2a2b2d; --accent: #9cae98; --r-s: 4px; --r-m: 6px; }
 * { box-sizing: border-box; } body { margin: 0; } button, a { font: inherit; } button { color: inherit; }
 button:focus-visible, a:focus-visible { outline: 1px solid var(--muted); outline-offset: 2px; }
 .app-shell { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
