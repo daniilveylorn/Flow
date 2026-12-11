@@ -5,7 +5,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:static": "vite build && node scripts/export-static.mjs",
-    "deploy": "npm run build:static && npx wrangler pages deploy dist --project-name flow-workspace --branch main",
+    "deploy": "node scripts/deploy.mjs",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
     "seed": "node scripts/seed-nameco.ts"
