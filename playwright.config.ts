@@ -1,4 +1,4 @@
-import { defineConfig } from '@playwright/test'
+﻿import { defineConfig } from '@playwright/test'
 
 export default defineConfig({
   testDir: 'tests',
@@ -10,9 +10,10 @@ export default defineConfig({
     { name: '1920', use: { viewport: { width: 1920, height: 1080 } } },
   ],
   webServer: {
-    command: 'npx vite --port 5199 --strictPort',
+    command: 'npx vite --port 5199 --strictPort --bypass-lock',
     url: 'http://127.0.0.1:5199',
     reuseExistingServer: false,
     timeout: 60_000,
   },
 })
+
